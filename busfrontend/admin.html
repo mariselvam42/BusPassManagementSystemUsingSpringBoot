@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+<a href="index.html">Home</a>
+<a href="#" onclick="logout()">Logout</a>
+</div>
+
+<h2>Pending Requests</h2>
+<div id="list"></div>
+
+<script>
+function load(){
+fetch("http://localhost:8080/api/admin/pending")
+.then(r=>r.json())
+.then(d=>{
+list.innerHTML="";
+d.forEach(p=>{
+list.innerHTML+=`
+<div class="pass">
+<div>
+<b>Route:</b> ${p.route}<br>
+<b>Status:</b> ${p.status}
+</div>
+<div>
+<button class="approve" onclick="approve(${p.id})">Approve</button>
+<button class="reject" onclick="reject(${p.id})">Reject</button>
+</div>
+</div>`;
+});
+});
+}
+
+function approve(id){
+fetch("http://localhost:8080/api/admin/approve/"+id,{method:"PUT"})
+.then(load);
+}
+function reject(id){
+fetch("http://localhost:8080/api/admin/reject/"+id,{method:"PUT"})
+.then(load);
+}
+function logout(){
+localStorage.clear();
+location="login.html";
+}
+load();
+</script>
+
+</body>
+</html>

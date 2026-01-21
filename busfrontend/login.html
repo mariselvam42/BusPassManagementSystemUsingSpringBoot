@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html">Home</a>
+  <a href="register.html">Register</a>
+</div>
+
+<div class="box">
+<h2>Login</h2>
+<input id="email" placeholder="Email">
+<input id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+fetch("http://localhost:8080/api/auth/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+email:email.value,
+password:pass.value
+})
+})
+.then(r=>r.json())
+.then(u=>{
+if(!u){ alert("Invalid login"); return; }
+localStorage.setItem("user",JSON.stringify(u));
+u.role==="ADMIN"?location="admin.html":location="user.html";
+});
+}
+</script>
+
+</body>
+</html>

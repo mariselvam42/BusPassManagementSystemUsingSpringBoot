@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html">Home</a>
+  <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="box">
+<h2>Apply Bus Pass</h2>
+
+<input id="email" disabled>
+<input id="route" placeholder="Route">
+<input type="date" id="s">
+<input type="date" id="e">
+
+<button onclick="apply()">Apply</button>
+</div>
+
+<script>
+const user = JSON.parse(localStorage.user);
+name.value=user.name;
+email.value=user.email;
+
+function apply(){
+fetch("http://localhost:8080/api/user/apply",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+route:route.value,
+startDate:s.value,
+endDate:e.value,
+email:user.email
+})
+}).then(()=>{
+alert("Applied Successfully");
+});
+}
+
+function logout(){
+localStorage.clear();
+location="login.html";
+}
+</script>
+
+</body>
+</html>

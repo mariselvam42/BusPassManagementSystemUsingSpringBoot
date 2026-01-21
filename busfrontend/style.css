@@ -1,0 +1,182 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* HEADER / NAVBAR */
+.header {
+    background-color: #1e293b;
+    padding: 16px 30px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.header a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.header a:hover {
+    color: #60a5fa;
+}
+
+/* PAGE TITLE */
+h2 {
+    text-align: center;
+    margin: 30px 0 20px;
+    color: #1e293b;
+}
+
+/* CARD / BOX */
+.box {
+    background-color: #ffffff;
+    width: 420px;
+    max-width: 95%;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #cbd5f5;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* BUTTONS */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* ADMIN LIST */
+.pass {
+    background-color: #ffffff;
+    width: 650px;
+    max-width: 95%;
+    margin: 15px auto;
+    padding: 18px;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ADMIN BUTTONS */
+.pass button {
+    width: auto;
+    padding: 8px 14px;
+    margin-left: 6px;
+    font-size: 13px;
+}
+
+.approve {
+    background-color: #16a34a;
+}
+
+.approve:hover {
+    background-color: #15803d;
+}
+
+.reject {
+    background-color: #dc2626;
+}
+
+.reject:hover {
+    background-color: #b91c1c;
+}
+
+/* SMALL TEXT */
+.pass b {
+    color: #1e293b;
+}
+
+/* FOOTER (optional if you add later) */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #64748b;
+    font-size: 13px;
+}
+/* HERO SECTION */
+.hero {
+    height: 85vh;
+    background: linear-gradient(
+        rgba(30, 41, 59, 0.7),
+        rgba(30, 41, 59, 0.7)
+    ),
+    url("https://images.unsplash.com/photo-1509749837427-ac94a2553d0e") center/cover no-repeat;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* HERO CONTENT */
+.hero-content {
+    text-align: center;
+    color: white;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #e5e7eb;
+}
+
+/* HERO BUTTON */
+.hero-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.hero-btn:hover {
+    background-color: #1d4ed8;
+}
